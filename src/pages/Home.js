@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router-dom"; // Import Link for navigation
 import "../Home.css";
 
 function Home() {
@@ -5,63 +7,53 @@ function Home() {
 
   return (
     <div className="container">
-      {/* NAVBAR */}
-
-      <nav className="navbar navbar-light bg-light px-4">
-        <h5>MyShoppingSite</h5>
-
-        <input type="text" placeholder="Search" className="form-control w-25" />
-
-        <div>
-          <button className="btn btn-secondary">Login</button>
-
-          <span className="mx-3">♡</span>
-
-          <span>🛒 Cart</span>
-        </div>
-      </nav>
+     
 
       {/* CATEGORY */}
-
       <div className="row mt-4">
         {categories.map((item, index) => (
           <div className="col" key={index}>
-            <div className="category-card">
-              <img src="https://picsum.photos/300/120" alt="" />
-
-              <p>{item}</p>
-            </div>
+            {/* Wrapping the category card in a Link to enable redirection */}
+            <Link 
+              to={`/products?category=${item}`} 
+              className="text-decoration-none text-dark"
+            >
+              <div className="category-card text-center" style={{ cursor: "pointer" }}>
+                {/* Adding a random query to the image so they all look different */}
+                <img 
+                  src={`https://picsum.photos/300/120?random=${index}`} 
+                  alt={item} 
+                  className="img-fluid mb-2" 
+                />
+                <p className="fw-bold">{item}</p>
+              </div>
+            </Link>
           </div>
         ))}
       </div>
 
       {/* HERO */}
-
       <div className="hero mt-4"></div>
 
       {/* PROMOTIONS */}
-
       <div className="row mt-4">
         <div className="col-md-6">
-          <div className="promo">
+          <div className="promo p-3 bg-light rounded">
             <div className="box"></div>
-
             <div>
-              small NEW ARRIVALS
+              <small className="text-muted">NEW ARRIVALS</small>
               <h3>Summer Collection</h3>
-              <p>Check out our best winter collection</p>
+              <p className="mb-0">Check out our best winter collection</p>
             </div>
           </div>
         </div>
-
         <div className="col-md-6">
-          <div className="promo">
+          <div className="promo p-3 bg-light rounded">
             <div className="box"></div>
-
             <div>
-              small NEW ARRIVALS
+              <small className="text-muted">NEW ARRIVALS</small>
               <h3>Summer Collection</h3>
-              <p>Check out our best winter collection</p>
+              <p className="mb-0">Check out our best winter collection</p>
             </div>
           </div>
         </div>
